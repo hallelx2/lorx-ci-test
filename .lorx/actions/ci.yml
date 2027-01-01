@@ -1,7 +1,11 @@
-# Invalid YAML - missing colon, malformed syntax
-hello echo "Hello from Lorx"
+# Runs on Lorx for every push and pull request. Each top-level key is a job.
+
+hello: echo "Hello from Lorx"
 
 readme:
-  needs: [hello
+  needs: [hello]
   steps:
-    - name: broken
+    - name: the README exists
+      run: test -s README.md
+    - name: show what is being tested
+      run: git log -1 --oneline

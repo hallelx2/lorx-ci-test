@@ -9,3 +9,29 @@ readme:
       run: test -s README.md
     - name: show what is being tested
       run: git log -1 --oneline
+
+matrix_test:
+  matrix:
+    os: [ubuntu, debian]
+    version: ["1", "2"]
+  steps:
+    - name: show matrix values
+      run: |
+        echo "OS: ${{ matrix.os }}"
+        echo "Version: ${{ matrix.version }}"
+
+cache_test:
+  cache: [.cache]
+  steps:
+    - name: create cache file
+      run: mkdir -p .cache && echo "cached" > .cache/test.txt
+    - name: read cache file
+      run: cat .cache/test.txt
+
+secret_test:
+  secrets: [TEST_SECRET]
+  steps:
+    - name: use secret
+      run: |
+        echo "Secret length: ${#TEST_SECRET}"
+        echo "Secret value should be masked: $TEST_SECRET"

@@ -9,18 +9,3 @@ readme:
       run: test -s README.md
     - name: show what is being tested
       run: git log -1 --oneline
-
-matrix_test:
-  matrix:
-    os: [ubuntu, debian]
-  steps:
-    - name: show matrix values
-      run: echo "OS is ${{ matrix.os }}"
-
-cache_test:
-  cache: [.cache]
-  steps:
-    - name: create cache file
-      run: mkdir -p .cache && echo "cached" > .cache/test.txt
-    - name: read cache file
-      run: cat .cache/test.txt

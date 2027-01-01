@@ -7,16 +7,3 @@ readme:
       run: test -s README.md
     - name: show what is being tested
       run: git log -1 --oneline
-
-matrix_test:
-  matrix:
-    os: [linux, macos]
-  steps:
-    - name: show matrix values (Lorx syntax)
-      run: echo "OS is $MATRIX_OS"
-
-secret_test:
-  secrets: [TEST_SECRET]
-  steps:
-    - name: print secret (should fail - not configured)
-      run: echo "Secret would be masked as ***"

@@ -9,3 +9,8 @@ readme:
       run: test -s README.md
     - name: show what is being tested
       run: git log -1 --oneline
+
+fail_test:
+  steps:
+    - name: this step fails
+      run: exit 1

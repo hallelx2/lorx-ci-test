@@ -1,16 +1,8 @@
 hello: echo "Hello from Lorx"
 
-readme:
-  needs: [hello]
+broken:
   steps:
-    - name: the README exists
-      run: test -s README.md
-    - name: show what is being tested
-      run: git log -1 --oneline
-
-fail_loud:
-  steps:
-    - name: print then fail
-      run: |
-        echo "printed-before-fail-marker"
-        exit 1
+    - name: bad
+      run: echo hi
+     - name: bad indent
+      run: echo bye

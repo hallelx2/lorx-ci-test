@@ -1,8 +1,4 @@
-hello: echo "Hello from Lorx"
-
-broken:
-  steps:
-    - name: bad
-      run: echo hi
-     - name: bad indent
-      run: echo bye
+matrix_test:
+  matrix:
+    os: [linux, macos]
+  run: echo "OS is ${{ matrix.os }}"

@@ -1,11 +1,4 @@
-matrix_test:
-  matrix:
-    os: [linux, macos]
-  run: echo "OS is $MATRIX_OS"
-
-cache_test:
-  cache: [.cache-test]
-  cache_inputs: ["echo cache-key-v1"]
+slow:
   steps:
-    - name: write cache
-      run: mkdir -p .cache-test && echo cached > .cache-test/value && cat .cache-test/value
+    - name: sleep a minute
+      run: echo "start first" && sleep 75 && echo "done first"

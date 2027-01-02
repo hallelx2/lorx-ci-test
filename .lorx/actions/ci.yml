@@ -1,4 +1,9 @@
-slow:
+hello: echo "Hello from Lorx"
+
+readme:
+  needs: [hello]
   steps:
-    - name: sleep a minute
-      run: echo "start second" && sleep 75 && echo "done second"
+    - name: the README exists
+      run: test -s README.md
+    - name: show what is being tested
+      run: git log -1 --oneline

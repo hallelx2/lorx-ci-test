@@ -1,4 +1,4 @@
 slow:
   steps:
     - name: sleep a minute
-      run: echo "start first" && sleep 75 && echo "done first"
+      run: echo "start second" && sleep 75 && echo "done second"

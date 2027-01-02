@@ -1,9 +1,7 @@
-hello: echo "Hello from Lorx"
-
-readme:
-  needs: [hello]
+mask:
+  secrets: [FAKE_TOKEN]
   steps:
-    - name: the README exists
-      run: test -s README.md
-    - name: show what is being tested
-      run: git log -1 --oneline
+    - name: secret length
+      run: echo "len=${#FAKE_TOKEN}"
+    - name: secret value
+      run: echo "val=$FAKE_TOKEN"
